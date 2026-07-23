@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Student Profile | RamPath{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="eyebrow">STUDENT PROFILE</span><h1>{{ student.name }}</h1><p>Academic and contact information for the active demonstration account.</p></div></section>
+<section class="profile-layout">
+  <article class="card profile-card"><div class="profile-avatar">CN</div><h2>{{ student.name }}</h2><span>{{ student.student_number }}</span><div class="profile-status">Good academic standing</div></article>
+  <article class="card detail-card"><h2>Academic information</h2><dl class="profile-details"><div><dt>Major</dt><dd>{{ student.major }}</dd></div><div><dt>Classification</dt><dd>{{ student.classification }}</dd></div><div><dt>Assigned advisor</dt><dd>{{ student.advisor_name }}</dd></div><div><dt>Registered courses</dt><dd>{{ metrics.registered_courses }}</dd></div><div><dt>Registered credits</dt><dd>{{ metrics.registered_credits }}</dd></div><div><dt>Email</dt><dd>{{ student.email }}</dd></div></dl></article>
+</section>
+{% endblock %}

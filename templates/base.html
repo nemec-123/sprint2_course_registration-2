@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}RamPath Course Registration{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-wrap">
+      <a class="brand" href="{{ url_for('dashboard') if session.get('student_id') else url_for('login') }}">
+        <span class="brand-mark">R</span>
+        <span><strong>RamPath</strong><small>Course Registration Portal</small></span>
+      </a>
+      {% if session.get("student_id") %}
+      <div class="signed-in">Signed in as <strong>{{ session.get("student_name") }}</strong></div>
+      {% endif %}
+    </div>
+    {% if session.get("student_id") %}
+    <nav aria-label="Primary navigation">
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('courses') }}">Courses</a>
+      <a href="{{ url_for('schedule') }}">My Schedule</a>
+      <a href="{{ url_for('advisors') }}">Advisors</a>
+      <a href="{{ url_for('profile') }}">Profile</a>
+      <a href="{{ url_for('admin') }}">Admin View</a>
+      <a href="{{ url_for('database_proof') }}">Database Proof</a>
+      <a class="logout-link" href="{{ url_for('logout') }}">Log Out</a>
+    </nav>
+    {% endif %}
+  </header>
+
+  <main>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ category }}" role="alert">{{ message }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    Sprint 2 working-software demonstration · Flask backend · SQLite persistence
+  </footer>
+</body>
+</html>

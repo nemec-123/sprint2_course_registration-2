@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Registration Confirmed | RamPath{% endblock %}
+{% block content %}
+<section class="confirmation-card">
+  <div class="success-icon">✓</div>
+  <span class="eyebrow">REGISTRATION COMPLETE</span>
+  <h1>You are registered.</h1>
+  <p>Your enrollment was saved successfully in the SQLite database.</p>
+  <div class="confirmation-details">
+    <div><span>Course</span><strong>{{ course.course_code }} — {{ course.title }}</strong></div>
+    <div><span>Instructor</span><strong>{{ course.instructor }}</strong></div>
+    <div><span>Meeting</span><strong>{{ course.meeting_days }}, {{ course.meeting_time }}</strong></div>
+    <div><span>Location</span><strong>{{ course.location }}</strong></div>
+    <div><span>Database timestamp</span><strong>{{ course.registered_at }}</strong></div>
+  </div>
+  <div class="button-row"><a class="primary-button" href="{{ url_for('schedule') }}">View my schedule</a><a class="secondary-button" href="{{ url_for('database_proof') }}">Verify database record</a></div>
+</section>
+{% endblock %}

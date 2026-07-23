@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Advisor Directory | RamPath{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="eyebrow">ACADEMIC ADVISING</span><h1>Find an advisor</h1><p>Search by advisor name, academic area, or specialization.</p></div></section>
+<section class="card"><form method="get" class="advisor-search"><input name="search" value="{{ search }}" placeholder="Example: Information Systems, internships, Renee"><button class="primary-button" type="submit">Search advisors</button><a class="secondary-button" href="{{ url_for('advisors') }}">Clear</a></form></section>
+<section class="advisor-grid">
+{% for advisor in advisors %}
+  <article class="advisor-card">
+    <div class="avatar">{{ advisor.name.split()[1][0] if advisor.name.split()|length > 1 else advisor.name[0] }}</div>
+    <span class="department-tag">{{ advisor.department }}</span><h2>{{ advisor.name }}</h2><p>{{ advisor.specialization }}</p>
+    <dl><div><dt>Email</dt><dd><a href="mailto:{{ advisor.email }}">{{ advisor.email }}</a></dd></div><div><dt>Office</dt><dd>{{ advisor.office }}</dd></div><div><dt>Office hours</dt><dd>{{ advisor.office_hours }}</dd></div></dl>
+  </article>
+{% else %}
+  <article class="card empty-state"><strong>No advisors matched your search.</strong><p>Try a department or advising topic.</p></article>
+{% endfor %}
+</section>
+{% endblock %}

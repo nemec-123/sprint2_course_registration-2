@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Student Login | RamPath{% endblock %}
+{% block content %}
+<section class="login-layout">
+  <div class="login-intro">
+    <span class="eyebrow">SPRINT 2 WORKING SOFTWARE</span>
+    <h1>Plan your semester with confidence.</h1>
+    <p>Search course offerings, register using a persistent database, review your schedule, and connect with academic advisors from one secure portal.</p>
+    <div class="feature-list">
+      <span>✓ Backend authentication</span>
+      <span>✓ Real SQLite persistence</span>
+      <span>✓ Course registration workflow</span>
+    </div>
+  </div>
+  <section class="card login-card">
+    <div class="login-heading">
+      <span class="brand-mark large">R</span>
+      <div><h2>Student Login</h2><p>Use the demonstration account.</p></div>
+    </div>
+    <form method="post">
+      <label>Student number
+        <input name="student_number" value="V00999999" autocomplete="username" required>
+      </label>
+      <label>Password
+        <input type="password" name="password" value="Sprint2Demo!" autocomplete="current-password" required>
+      </label>
+      <button class="primary-button wide" type="submit">Sign in to RamPath</button>
+    </form>
+    <div class="demo-box">
+      <strong>Demo credentials</strong>
+      <span>Student number: V00999999</span>
+      <span>Password: Sprint2Demo!</span>
+    </div>
+  </section>
+</section>
+{% endblock %}

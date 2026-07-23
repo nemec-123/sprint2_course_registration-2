@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Administrative View | RamPath{% endblock %}
+{% block content %}
+<section class="page-heading"><div><span class="eyebrow">ADMINISTRATIVE VIEW</span><h1>Registration operations</h1><p>A read-only operational view showing system totals and persisted enrollment records.</p></div></section>
+<section class="metric-grid three"><article class="metric-card"><span>Student accounts</span><strong>{{ totals.students }}</strong></article><article class="metric-card"><span>Course sections</span><strong>{{ totals.courses }}</strong></article><article class="metric-card"><span>Active registrations</span><strong>{{ totals.registrations }}</strong></article></section>
+<section class="card table-card"><h2>All registration records</h2>
+{% if registrations %}<div class="table-wrap"><table><thead><tr><th>Student</th><th>Course</th><th>Instructor</th><th>Registered at</th></tr></thead><tbody>{% for row in registrations %}<tr><td><strong>{{ row.name }}</strong><span class="subtext">{{ row.student_number }} · {{ row.email }}</span></td><td><strong>{{ row.course_code }}</strong><span class="subtext">{{ row.title }}</span></td><td>{{ row.instructor }}</td><td>{{ row.registered_at }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><strong>No active registrations.</strong><p>Register for a course to populate this operational view.</p></div>{% endif %}
+</section>
+{% endblock %}

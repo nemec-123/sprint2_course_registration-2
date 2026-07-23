@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | RamPath{% endblock %}
+{% block content %}
+<section class="hero-card">
+  <div>
+    <span class="eyebrow">STUDENT DASHBOARD</span>
+    <h1>Welcome, {{ student.name.split()[0] }}.</h1>
+    <p>Review your academic status and manage your upcoming semester.</p>
+  </div>
+  <a class="primary-button" href="{{ url_for('courses') }}">Search and register</a>
+</section>
+
+<section class="metric-grid">
+  <article class="metric-card"><span>Registered courses</span><strong>{{ metrics.registered_courses }}</strong><small>Stored in SQLite</small></article>
+  <article class="metric-card"><span>Registered credits</span><strong>{{ metrics.registered_credits }}</strong><small>Current schedule total</small></article>
+  <article class="metric-card"><span>Available courses</span><strong>{{ available_courses }}</strong><small>Across all departments</small></article>
+  <article class="metric-card"><span>Academic standing</span><strong>Good</strong><small>{{ student.classification }} · {{ student.major }}</small></article>
+</section>
+
+<section class="two-column">
+  <article class="card">
+    <div class="section-heading"><div><span class="eyebrow">CURRENT PLAN</span><h2>Your registered courses</h2></div><a href="{{ url_for('schedule') }}">View full schedule →</a></div>
+    {% if recent %}
+      <div class="stack-list">
+      {% for item in recent %}
+        <div class="list-row"><div><strong>{{ item.course_code }}</strong><span>{{ item.title }}</span></div><small>{{ item.meeting_days }} · {{ item.meeting_time }}</small></div>
+      {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><strong>No courses registered yet.</strong><p>Search the catalog and add a course to begin building your schedule.</p></div>
+    {% endif %}
+  </article>
+
+  <article class="card action-card">
+    <span class="eyebrow">ACADEMIC SUPPORT</span>
+    <h2>Your assigned advisor</h2>
+    <p class="advisor-name">{{ student.advisor_name }}</p>
+    <p>Use the advisor directory to review office hours and areas of specialization.</p>
+    <a class="secondary-button" href="{{ url_for('advisors') }}">Open advisor directory</a>
+  </article>
+</section>
+{% endblock %}

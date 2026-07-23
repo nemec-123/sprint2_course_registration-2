@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Course Search | RamPath{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div><span class="eyebrow">COURSE CATALOG</span><h1>Find your next course</h1><p>Search by course code, title, instructor, or department.</p></div>
+</section>
+
+<section class="card">
+  <form method="get" class="filters">
+    <label>Keyword
+      <input name="search" value="{{ search }}" placeholder="Example: INFO, database, Morgan">
+    </label>
+    <label>Department
+      <select name="department">
+        <option value="">All departments</option>
+        {% for row in departments %}
+        <option value="{{ row.department }}" {% if selected_department == row.department %}selected{% endif %}>{{ row.department }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button class="primary-button" type="submit">Search courses</button>
+    <a class="secondary-button" href="{{ url_for('courses') }}">Clear</a>
+  </form>
+</section>
+
+<section class="course-grid">
+  {% for course in courses %}
+  <article class="course-card">
+    <div class="course-top"><span class="course-code">{{ course.course_code }}</span><span class="seat-pill {% if course.seats_remaining <= 5 %}warning{% endif %}">{{ course.seats_remaining }} seats left</span></div>
+    <h2>{{ course.title }}</h2>
+    <p>{{ course.description }}</p>
+    <dl class="course-details">
+      <div><dt>Instructor</dt><dd>{{ course.instructor }}</dd></div>
+      <div><dt>Schedule</dt><dd>{{ course.meeting_days }}, {{ course.meeting_time }}</dd></div>
+      <div><dt>Location</dt><dd>{{ course.location }}</dd></div>
+      <div><dt>Credits</dt><dd>{{ course.credits }}</dd></div>
+    </dl>
+    <div class="course-action">
+      {% if course.is_registered %}
+        <span class="status registered">✓ Registered</span><a href="{{ url_for('schedule') }}">View schedule</a>
+      {% elif course.seats_remaining <= 0 %}
+        <span class="status full">Course full</span>
+      {% else %}
+        <form method="post" action="{{ url_for('register', course_id=course.id) }}"><button class="primary-button" type="submit">Register now</button></form>
+      {% endif %}
+    </div>
+  </article>
+  {% else %}
+  <article class="card empty-state"><strong>No courses matched your search.</strong><p>Try a different course code, title, instructor, or department.</p></article>
+  {% endfor %}
+</section>
+{% endblock %}

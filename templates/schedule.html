@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}My Schedule | RamPath{% endblock %}
+{% block content %}
+<section class="page-heading split-heading">
+  <div><span class="eyebrow">MY SCHEDULE</span><h1>Registered courses</h1><p>Your schedule is loaded from the persistent registrations table.</p></div>
+  <div class="credit-badge"><strong>{{ total_credits }}</strong><span>total credits</span></div>
+</section>
+
+<section class="card table-card">
+  {% if registrations %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Course</th><th>Meeting</th><th>Instructor</th><th>Credits</th><th>Saved at</th><th>Action</th></tr></thead>
+    <tbody>
+    {% for item in registrations %}
+      <tr>
+        <td><strong>{{ item.course_code }}</strong><span class="subtext">{{ item.title }}</span></td>
+        <td>{{ item.meeting_days }}<span class="subtext">{{ item.meeting_time }} · {{ item.location }}</span></td>
+        <td>{{ item.instructor }}</td><td>{{ item.credits }}</td><td>{{ item.registered_at }}</td>
+        <td><form method="post" action="{{ url_for('drop', course_id=item.course_id) }}" onsubmit="return confirm('Drop {{ item.course_code }} from your schedule?');"><button class="danger-button" type="submit">Drop</button></form></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <div class="proof-banner"><strong>Persistence verified:</strong> Refresh this page or restart the Flask server. These records remain because they are stored in registration.db.</div>
+  {% else %}
+  <div class="empty-state"><strong>You are not registered for any courses.</strong><p>Build your schedule by searching the course catalog.</p><a class="primary-button" href="{{ url_for('courses') }}">Browse courses</a></div>
+  {% endif %}
+</section>
+{% endblock %}
